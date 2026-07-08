@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TabPDF</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body class="popup-body">
+    <main class="popup-shell" aria-labelledby="popup-title">
+      <header class="popup-hero">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M8 4h12l5 5v19H8z" />
+              <path d="M20 4v6h6" />
+              <path d="M12 16h8M12 21h6" />
+            </svg>
+          </span>
+          <div>
+            <h1 id="popup-title">TabPDF</h1>
+            <p>Sentence navigation for PDFs</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="popup-actions" aria-label="Open PDF">
+        <button class="primary-action" id="open-current" type="button">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+            </svg>
+          </span>
+          Open current PDF
+        </button>
+
+        <div class="divider"><span>or</span></div>
+
+        <button class="secondary-action" id="choose-pdf" type="button">
+          <span class="button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h5l2 2h9v8a2 2 0 0 1-2 2H4z" />
+              <path d="M4 7v10a2 2 0 0 0 2 2" />
+            </svg>
+          </span>
+          Choose PDF
+        </button>
+      </section>
+
+      <section class="shortcut-panel" aria-label="Keyboard shortcuts">
+        <div class="shortcut-head">
+          <span>Keyboard flow</span>
+          <strong id="popup-status">Ready</strong>
+        </div>
+        <div class="shortcut-row">
+          <kbd>Tab</kbd>
+          <span>Next sentence</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </div>
+        <div class="shortcut-row">
+          <span class="key-combo"><kbd>Shift</kbd><span>+</span><kbd>Tab</kbd></span>
+          <span>Previous sentence</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+        </div>
+      </section>
+
+      <footer class="privacy-strip">
+        <span aria-hidden="true"></span>
+        <p>Privacy: local only</p>
+      </footer>
+    </main>
+
+    <script src="src/popup.js"></script>
+  </body>
+</html>

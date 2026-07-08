@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TabPDF Viewer</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body class="viewer-body">
+    <div class="viewer-shell">
+      <header class="viewer-topbar">
+        <div class="viewer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M8 4h12l5 5v19H8z" />
+              <path d="M20 4v6h6" />
+              <path d="M12 16h8M12 21h6" />
+            </svg>
+          </span>
+          <div>
+            <strong>TabPDF</strong>
+            <span id="document-title">No document selected</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="ghost-button" id="open-file-button" type="button">Choose PDF</button>
+          <button class="icon-button" id="zoom-out" type="button" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+          </button>
+          <span class="zoom-label" id="zoom-label">100%</span>
+          <button class="icon-button" id="zoom-in" type="button" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="command-band" aria-label="Sentence controls">
+        <button class="nav-button" id="previous-sentence" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          <span><strong>Previous</strong><small>Shift+Tab</small></span>
+        </button>
+
+        <div class="sentence-status" aria-live="polite">
+          <span>Sentence</span>
+          <strong id="sentence-current">0</strong>
+          <span>of</span>
+          <strong id="sentence-total">0</strong>
+          <small><i aria-hidden="true"></i>Privacy: local only</small>
+        </div>
+
+        <button class="nav-button nav-button-primary" id="next-sentence" type="button">
+          <span><strong>Next</strong><small>Tab</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </section>
+
+      <main class="workspace">
+        <section class="document-stage" id="document-stage" aria-label="PDF pages">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 96 96">
+                <path d="M27 13h31l16 16v54H27z" />
+                <path d="M58 13v18h16" />
+                <path d="M35 47h27M35 57h21M35 67h27" />
+              </svg>
+            </div>
+            <h1>Open a PDF to begin</h1>
+            <p>Use the popup, paste a PDF URL into the viewer, or choose a local file. TabPDF indexes sentences locally.</p>
+            <div class="empty-actions">
+              <button class="primary-action" id="empty-choose" type="button">Choose PDF</button>
+              <label class="url-entry">
+                <span>PDF URL</span>
+                <input id="pdf-url-input" type="url" placeholder="https://example.com/file.pdf" />
+              </label>
+              <button class="secondary-action compact" id="load-url" type="button">Load URL</button>
+            </div>
+          </div>
+          <div class="pages" id="pages"></div>
+        </section>
+
+        <aside class="status-rail" aria-label="Document status">
+          <div class="rail-block">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h8" /></svg>
+            <span>Sentences</span>
+            <strong id="rail-total">0</strong>
+          </div>
+          <div class="rail-block active">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" /></svg>
+            <span>Current</span>
+            <strong id="rail-current">0</strong>
+          </div>
+          <div class="rail-block">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+            <span>Previous</span>
+            <strong id="rail-previous">0</strong>
+          </div>
+          <div class="rail-block">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            <span>Next</span>
+            <strong id="rail-next">0</strong>
+          </div>
+          <div class="rail-shortcuts">
+            <span>Shortcuts</span>
+            <strong>Tab / Shift+Tab</strong>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="viewer-footer">
+        <div class="toast-line" id="status-message">Active sentence is highlighted in the document.</div>
+        <div class="page-status" id="page-status">0 pages</div>
+      </footer>
+    </div>
+
+    <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+    <script type="module" src="src/viewer.js"></script>
+  </body>
+</html>

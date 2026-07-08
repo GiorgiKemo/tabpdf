@@ -1,0 +1,12 @@
+{
+  "name": "tabpdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome MV3 extension for navigating PDF sentences with Tab and Shift+Tab.",
+  "scripts": {
+    "vendor:pdfjs": "node scripts/copy-pdfjs.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^5.4.394"
+  }
+}
